@@ -1,0 +1,25 @@
+type Query {
+    characters: [Character]
+    characterById(id: ID!): Character
+    guilds: [Guild]
+}
+
+type Mutation {
+    createCharacter(name: String!, characterClass: String!, level: Int!, guildId: ID): Character
+    createGuild(name: String!): Guild
+    joinGuild(characterId: ID!, guildId: ID!): Character
+}
+
+type Character {
+    id: ID!
+    name: String!
+    characterClass: String!
+    level: Int!
+    guild: Guild
+}
+
+type Guild {
+    id: ID!
+    name: String!
+    members: [Character]
+}
