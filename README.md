@@ -8,7 +8,6 @@ This project is a Proof of Concept (POC) for a Spring Boot application utilizing
 - **Spring for GraphQL**
 - **Spring Data JPA**
 - **H2 Database** (In-memory)
-- **Lombok**
 
 ## Getting Started
 
@@ -23,9 +22,9 @@ mvn spring-boot:run
 ```
 
 ### Accessing the API
-Once the application is running:
-- **GraphiQL Interface:** [http://localhost:8080/graphiql](http://localhost:8080/graphiql) - An interactive environment to run queries and mutations.
-- **H2 Console:** [http://localhost:8080/h2-console](http://localhost:8080/h2-console) (JDBC URL: `jdbc:h2:mem:testdb`, User: `sa`, Password: `password`)
+
+- **GraphQL Interface:**: [http://localhost:8080/graphql]
+
 
 ## Sample GraphQL Operations
 
@@ -73,17 +72,17 @@ mutation {
 
 #### List all Characters
 ```graphql
-query {
-  characters {
-    id
-    name
-    characterClass
-    level
-    guild {
+  query {
+    characters {
+      id
       name
+      characterClass
+      level
+      guild {
+        name
+      }
     }
   }
-}
 ```
 
 #### List all Guilds with their Members
